@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neeraj Pal 😇 'n Jassi 💝</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+/* ===== EDIT ONLY THESE VALUES LATER ===== */
+:root{
+--bg1:#ffd6e7;
+--bg2:#fff0f5;
+--main:#ff4f8b;
+}
+/* ========================================= */
+
+body{
+background:linear-gradient(135deg,var(--bg1),var(--bg2));
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow-y:auto;
+overflow-x:hidden;
+}
+
+.page{
+display:none;
+width:90%;
+max-width:400px;
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+text-align:center;
+animation:fade .5s;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+h1{
+color:var(--main);
+margin-bottom:15px;
+}
+
+p{
+font-size:18px;
+color:#444;
+margin-bottom:20px;
+}
+
+button{
+padding:12px 22px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:.3s;
+}
+
+.yes{
+background:var(--main);
+color:white;
+}
+
+.no{
+position:absolute;
+background:white;
+border:2px solid var(--main);
+color:var(--main);
+}
+
+input{
+width:100%;
+padding:12px;
+font-size:18px;
+border-radius:15px;
+border:1px solid #ccc;
+margin-top:15px;
+}
+
+#hearts{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+}</style>
+</head>
+
+<body>
+
+<!-- ❤️ CHANGE ONLY THESE 3 VALUES -->
+<script>
+
+const yourName = "Neeraj Pal😇";
+const partnerName = "Jassi 💝";
+const instagramUsername = "pandwarneeraj2020";
+
+</script>
+
+<div id="hearts"></div>
+
+<div id="page1" class="page active">
+
+<h1 id="welcomeName"></h1>
+
+<p>I have something special for you... ❤️</p>
+
+<button class="yes"
+onclick="nextPage(2)">
+Start ✨
+</button>
+
+</div>
+
+<div id="page2" class="page">
+
+<h1 id="proposalText"></h1>
+
+<br>
+
+<button class="yes" onclick="celebrateFirst()">
+    Yes ❤️
+</button>
+<button class="no"id="noBtn">
+No 🤍
+</button>
+
+</div>
+<div id="pagecelebrate" class="page">
+
+<h1>🎉 Yay! ❤️</h1>
+
+<p style="font-size:22px;">
+You just made my day ❤️🥹
+</p>
+
+</div>
+
+<div id="page3" class="page">
+
+<h1>Choose Our Date 📅</h1>
+
+<input type="date"
+id="date">
+
+<br><br>
+
+<button class="yes"
+onclick="nextPage(4)">
+Next ❤️
+</button>
+
+</div>
+
+<div id="page4" class="page">
+
+<h1>Select Time ⏰</h1>
+
+<input type="time"
+id="time">
+
+<br><br>
+
+<button class="yes"
+onclick="nextPage('Place')">
+Confirm ❤️
+</button>
+
+</div>
+
+<div id="pagePlace" class="page">
+
+<h1>📍 Meeting Place ❤️</h1>
+
+<p>Any place where you'd love to meet. ❤️</p>
+
+<textarea
+id="meetingPlace"
+placeholder="Type here..."
+rows="4"
+style="width:90%;padding:15px;border-radius:12px;font-size:18px;"></textarea>
+
+<br><br>
+
+<button class="yes" onclick="showFinal()">
+Continue ❤️
+</button>
+
+</div>
+
+<div id="page5" class="page">
+
+<h1>See You Soon Jassi 💝</h1>
+
+<p id="result"></p>
+
+<h2 id="finalMessage"></h2>
+
+<br><br>
+
+<img
+src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500"
+width="250"
+style="
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+">
+<button class="yes" onclick="copyMessage()">
+📋 Copy Message
+</button>
+
+<br><br>
+
+<button id="instaBtn"
+class="yes"
+onclick="openInstagram()"
+disabled>
+📷 Open Instagram
+</button>
+</div>
+<script>
+
+document.getElementById("welcomeName").innerHTML =
+"Hey " + partnerName + " ❤️";
+
+document.getElementById("proposalText").innerHTML =
+partnerName + ", Will you go on a date with me? 🥺❤️";
+
+document.getElementById("finalMessage").innerHTML =
+"Can't wait to meet you, " + partnerName + " 💝";
+
+function nextPage(page){
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById("page"+page)
+.classList.add("active");
+}
+
+let noBtn = document.getElementById("noBtn");
+
+function moveButton(){
+
+let x = Math.random()*(window.innerWidth-120);
+let y = Math.random()*(window.innerHeight-80);
+
+noBtn.style.left = x+"px";
+noBtn.style.top = y+"px";
+
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("click",moveButton);
+
+const dateInput = document.getElementById("date");
+
+dateInput.min = "2026-07-05";
+dateInput.max = "2026-07-06";
+
+function celebrateFirst(){
+
+nextPage("celebrate");
+
+for(let i=0;i<35;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"❤️":"🌹";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.fontSize=(Math.random()*20+20)+"px";
+
+heart.style.animationDuration="2s";
+
+hearts.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},2000);
+
+}
+
+setTimeout(()=>{
+
+nextPage(3);
+
+},2000);
+
+}
+
+function showFinal(){
+
+let selectedDate =
+document.getElementById("date").value;
+
+let selectedTime =
+document.getElementById("time").value;
+let meetingPlace =
+document.getElementById("meetingPlace").value;
+
+if(selectedDate==="" || selectedTime===""){
+alert("Please select date and time ❤️");
+return;
+}
+
+document.getElementById("result").innerHTML =
+"📅 "+selectedDate+
+"<br><br>⏰ "+selectedTime+
+"<br><br>📍 "+meetingPlace+
+"<br><br>Be ready on your selected date and time ❤️";
+
+nextPage(5);
+
+let msg =
+`Hey ${yourName} ❤️
+
+I am ready for our date 🥰
+
+📅 Date: ${selectedDate}
+⏰ Time: ${selectedTime}
+📍 Place: ${meetingPlace}
+
+Can't wait to see you ❤️`;
+window.open("https://wa.me/918295490938?text=" + encodeURIComponent(msg));
+
+}
+// Sirf 5 aur 6 July allow
+
+
+dateInput.addEventListener("change", function () {
+    const selected = this.value; // YYYY-MM-DD format
+
+    if (
+        !selected.endsWith("-07-05") &&
+        !selected.endsWith("-07-06")
+    ) {
+        alert("Sirf 5 July aur 6 July hi select kar sakte ho ❤️");
+        this.value = "";
+    }
+});
+function copyMessage() {
+    navigator.clipboard.writeText(
+        document.getElementById("finalMessage").innerText
+    );
+
+    alert("Message copied ❤️");
+    document.getElementById("instaBtn").disabled = false;
+}
+
+function openInstagram() {
+    window.open(
+        "https://www.instagram.com/pandwarneeraj2020/",
+        "_blank"
+    );
+}
+let hearts = document.getElementById("hearts");
+
+setInterval(()=>{
+
+let heart = document.createElement("div");
+
+heart.className = "heart";
+
+heart.innerHTML = "❤️";
+
+heart.style.left = Math.random()*100+"%";
+
+heart.style.fontSize =
+(Math.random()*20+15)+"px";
+
+heart.style.animationDuration =
+(Math.random()*3+5)+"s";
+
+hearts.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},500);
+
+</script>
+
+</body>
+</html>
